@@ -179,6 +179,29 @@ class Converter:
         def visit(el):
             if not isinstance(el.tag,str):return
             if el.tag in ['h1','button','input','script','style'] or has(el,'task-done') or has(el,'portable-progress'):return
+            # The RU frontend opens Markdown links in a new tab. Course navigation
+            # needs native links so it also works in mobile embedded browsers.
+            if (has(node,'human-guide') or filename.startswith('module-')) and el.getparent() is node:
+                if has(el,'actions') or has(el,'page-nav') or has(el,'task-menu'):
+                    links=el.xpath('./li/a|./a')
+                    if links and all(a.get('href','').split('#')[0] in self.routes['pages'] for a in links):
+                        flush()
+                        items=[]
+                        for a in links:
+                            note=a.xpath('../small') if has(el,'task-menu') else []
+                            target=a.get('href')
+                            description=text(note[0]) if note else ''
+                            if re.fullmatch('seed-[0-9]{2}.html',target):
+                                description=learn.LESSONS[int(target[5:7])-1]['title'][4:]
+                            items.append({'title':text(a),'text':description,'url':self.link(target)})
+                        result.append({'__component':'kb.cards','title':'','columns':'2','items':items})
+                        return
+                if filename=='seedance.html' and el.tag=='a':
+                    flush()
+                    result.append({'__component':'kb.cta','title':'Первое занятие' if el.get('href')=='seed-01.html' else 'Закрепите навык',
+                                   'text':'Подготовьте первую сцену без своих файлов.' if el.get('href')=='seed-01.html' else 'Проверьте приёмы курса на новом товаре.',
+                                   'buttonLabel':text(el),'url':self.link(el.get('href'))})
+                    return
             # Native prompt blocks already render the preceding heading as their title.
             if el.tag in ['h2','h3','h4']:
                 following=el.getnext()

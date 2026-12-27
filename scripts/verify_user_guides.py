@@ -81,6 +81,14 @@ check(plans['index']['blocks'][0]['url']==publish_kb.url(routes['pages']['seed-0
 check(plans['nachalo-raboty']['order']<plans['uchebnye-moduli']['order'],'native start precedes business modules')
 check(len({p['order'] for p in plans.values() if p['parent']=='seedance'})==15,'native course sequence')
 check(sum(len(v[1]) for v in learn.TOOLS.values())==35,'tool map')
+for n in range(1,16):
+    key=f'seed-{n:02}'
+    final=plans[key]['blocks'][-1]
+    check(final['__component']=='kb.cards',key+' native footer')
+    if n<15:check(final['items'][0]['url']==f'/knowledge-base/seed-{n+1:02}',key+' next')
+for n in range(1,10):
+    menu=plans[routes['pages'][f'module-{n:02}.html']]
+    check(any(b['__component']=='kb.cards' and len(b['items'])==3 for b in menu['blocks']),menu['slug']+' task cards')
 check(len(plans)==len(set(routes['pages'].values()))+len(routes['catalogs'])+len(set(routes['groups'])-set(routes['pages'].values()))+4,'all planned')
 for g in GUIDES:
     blocks=plans[routes['pages'][g['file']]]['blocks']
