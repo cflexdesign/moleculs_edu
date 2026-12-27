@@ -305,6 +305,7 @@ def build_plan(rows, media):
         if f.name=='index.html':
             heading,desc,label,first=learn.START
             blocks=[{'__component':'kb.cta','title':heading,'text':desc,'buttonLabel':label,'url':url(routes['pages'][first])},
+                    *[b for b in blocks if b['__component']=='kb.media'],
                     {'__component':'kb.cards','title':'Что вы хотите сделать?','columns':'2','items':[
                         {'title':label,'text':description,'url':url(routes['pages'][file])} for file,label,description in learn.CARDS]}]
         add(slug,title,blocks,summary,parent,int(match[2]) if match else 0,['Обучение'] if match or f.name.startswith('module-') else [],visible=f.name!='index.html')

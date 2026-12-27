@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit,unquote
 import json,re,sys,hashlib,subprocess
 from lxml import html
-from build_user_guides import GUIDES,ROLE_LESSONS,learn,model_paths
+from build_user_guides import DISPLAY,ROLE_LESSONS,learn,model_paths
 import publish_kb
 
 ROOT=Path(__file__).resolve().parents[1];KB=ROOT/'outputs/knowledge-base'
@@ -40,7 +40,7 @@ for f in (ROOT/'outputs').glob('*/*.html'):
         check(bool(''.join(pre.itertext()).strip()),str(f)+': empty prompt')
         if pre.get('data-mode'):check(pre.get('data-mode') in ['text','image','video','audio'],str(f)+': mode')
         prompts+=1
-for g in GUIDES:
+for g in DISPLAY.values():
     d=docs[KB/g['file']];check(len(d.xpath('//article//*[contains(@class,"human-example")]'))==3,g['file']+': three worked examples')
     check(len(d.xpath('//article//pre'))==6,g['file']+': three requests and follow-ups')
     check(len(d.xpath('//article/ol/li'))<=5,g['file']+': small action sequence')
@@ -70,9 +70,11 @@ check('Печать' not in ''.join(docs[KB/'index.html'].xpath('//header')[0].i
 rows=json.loads((ROOT/'work/cms-publication/prod-full.json').read_text())
 plans=publish_kb.build_plan(rows,{})
 routes=json.loads((ROOT/'scripts/kb-routes.json').read_text())
-for g in GUIDES:
+for g in DISPLAY.values():
     blocks=plans[routes['pages'][g['file']]]['blocks']
     q=[b for b in blocks if b['__component']=='kb.prompt']
+    check(blocks[0]['__component']=='kb.media',g['file']+': example before instructions')
+    check(sum(x['__component']=='kb.media' for x in blocks)>=2,g['file']+': screenshot and example')
     check(len(q)==6,g['file']+': CMS preserves every request')
     for i,c in enumerate(g['cases']):
         check(q[2*i]['prompt']==c['prompt'] and q[2*i]['mode']==c['mode'],g['file']+': CMS request/tool match')
@@ -90,14 +92,14 @@ for n in range(1,10):
     menu=plans[routes['pages'][f'module-{n:02}.html']]
     check(any(b['__component']=='kb.cards' and len(b['items'])==3 for b in menu['blocks']),menu['slug']+' task cards')
 check(len(plans)==len(set(routes['pages'].values()))+len(routes['catalogs'])+len(set(routes['groups'])-set(routes['pages'].values()))+4,'all planned')
-for g in GUIDES:
+for g in DISPLAY.values():
     blocks=plans[routes['pages'][g['file']]]['blocks']
     check(any(b['__component']=='kb.faq' and b['items'][0]['question']==g['check'][0] for b in blocks),g['file']+': self check')
 for s in plans:
     for b in plans[s]['blocks']:
         if b['__component']=='kb.prompt':check(b['prompt'].strip(),s+': native empty request')
 report=dict(status='failed' if errors else 'passed',html_checked=len(docs),kb_content_pages=articles,
-            authored_guides=len(GUIDES),model_profiles=140,role_profiles=41,native_pages=len(plans),
+            authored_guides=len(DISPLAY),model_profiles=140,role_profiles=41,native_pages=len(plans),
             native_prompts=sum(b['__component']=='kb.prompt' for p in plans.values() for b in p['blocks']),errors=errors)
 (ROOT/'work/human-kb/validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(report,ensure_ascii=False,indent=2));sys.exit(bool(errors))
