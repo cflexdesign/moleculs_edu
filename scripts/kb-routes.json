@@ -170,7 +170,13 @@
     "transcript.html": "transcript",
     "try-on.html": "try-on",
     "menu-workshop.html": "menu-workshop",
-    "layers.html": "layers"
+    "layers.html": "layers",
+    "projects.html": "projects",
+    "shop-order.html": "shop-order",
+    "service-film.html": "service-film",
+    "presenter.html": "presenter",
+    "office.html": "office",
+    "sound-lab.html": "sound-lab"
   },
   "anchors": {
     "004.html#catalog-text-model-01": "gemini-3-8-flash",

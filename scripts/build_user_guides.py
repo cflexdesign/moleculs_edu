@@ -15,10 +15,11 @@ WORK=ROOT/'work/human-kb'
 E=lambda x:html.escape(str(x),quote=True)
 import learning_path as learn, model_paths
 import visual_lessons as vis
+import studio,sys
 learn.upgrade(GUIDES)
 BY_FILE={g['file']:g for g in GUIDES}
 DISPLAY={f:vis.match(vis.prepare(g),BY_FILE["video-first.html"]) for f,g in BY_FILE.items()}
-VERSION=hashlib.sha256((Path(__file__).read_bytes()+Path(vis.__file__).read_bytes()+Path(learn.__file__).read_bytes()+Path(model_paths.__file__).read_bytes()+Path(__file__).with_name('user_guide_content.py').read_bytes()+(OUT/'revision.js').read_bytes())).hexdigest()[:12]
+VERSION=hashlib.sha256((Path(__file__).read_bytes()+Path(vis.__file__).read_bytes()+Path(studio.__file__).read_bytes()+Path(learn.__file__).read_bytes()+Path(model_paths.__file__).read_bytes()+Path(__file__).with_name('user_guide_content.py').read_bytes()+(OUT/'revision.js').read_bytes())).hexdigest()[:12]
 CAT_DATA=Path(__file__).with_name('user-guide-catalog.json')
 
 def fragment(s):return LH.fragment_fromstring(s)
@@ -66,12 +67,11 @@ def practice_case(c,k,num):
     name=c.get('source','')
     s+='<h3>'+E(label+' · '+(name or 'запрос'))+'</h3>'+query(c['prompt'],id,mode)
     after=vis.MORE.get(k,'') if num==1 else ''
-    if k in ["051","video-first","seed-09"] and num==1:after='bad'
+    if k in ["051","video-first"] and num==1:after='bad'
     s+=show(after)
     s+='<div class="human-result"><p><strong>'+('Разбор.' if name else 'Ориентир.')+'</strong> '+E(c['result'])+' '+E(c['why'])+'</p></div>'
     label=c.get('second','Следующее сообщение' if mode=='text' else 'Попробуйте другой вариант')
     s+='<h3>'+E(label)+'</h3>'+query(c['followup'],id+'-edit',c.get('followup_mode',mode))
-    if k=='seed-01' and num==1:s+=show('silent')+p('Готовый пример без реплики снят в Kling по отдельному запросу. Точный текст есть в уроке об аватарах.')
     if after=='bad':s+=show('better')
     return s+'</'+tag+'>'
 
@@ -80,7 +80,6 @@ def article_body(g):
     s='<article class="kb-article human-guide" data-page="'+g['file']+'"><h1>'+E(g['title'])+'</h1><p class="lead">'+E(g['intro'])+'</p>'
     s+=show(k)
     if k=='072':s+=show('song1 song2')
-    if k=='seed-01':s+='<details><summary>Что не получилось?</summary>'+p('Вместо чёткой русской фразы слышны искажённые слова. Изображение подходит, звук нужно заменить. Сравните второй и третий примеры в уроке об аватарах.')+a('avatar-guide.html','Сравнить дубли')+'</details>'
     s+=show(vis.PRE.get(k,''))
     files=vis.SOURCES.get(k,[])
     for j,f in enumerate(files):
@@ -89,12 +88,9 @@ def article_body(g):
         s+='<p class="source-file">'+a(path,'Открыть исходник · '+labels.get(f,str(j+1)))+'</p>'
     s+='<h2>Как повторить</h2>'
     s+=a('https://moleculai.ru/dashboard'+g.get('dashboard','/video' if g['cases'][0]['mode']=='video' else ''),'Открыть Молекулу')
-    if k=='seed-01':
-        for i,x in enumerate(g['steps']):s+=p(str(i+1)+'. '+x)+show(['search','sound-off settings',''][i])
-    else:
-        s+='<ol class="action-steps">'+''.join('<li>'+E(x)+'</li>' for x in g['steps'])+'</ol>'
-        s+=screenshot(*g['screen'])
-        if g.get('extra'):s+=screenshot(*learn.screen(g['extra']))
+    s+='<ol class="action-steps">'+''.join('<li>'+E(x)+'</li>' for x in g['steps'])+'</ol>'
+    s+=screenshot(*g['screen'])
+    if g.get('extra'):s+=screenshot(*learn.screen(g['extra']))
     for i,c in enumerate(g['cases'],1):s+=practice_case(c,k,i)
     q,answer=g['check']
     if answer not in g['errors']:s+='<details class="human-trouble"><summary>Если результат не подходит</summary>'+''.join(p(x) for x in g['errors'])+'</details>'
@@ -105,7 +101,7 @@ def article_body(g):
     return result
 
 def add_examples(docs):
-    highlights={'video-seedance-20-mini':('focus','seed-01'),'img-nb2-lite':('clean-source','image-first'),'video-kling-21-standard':('test','video-first')}
+    highlights={'video-seedance-20-mini':('focus','presenter'),'img-nb2-lite':('clean-source','image-first'),'video-kling-21-standard':('test','video-first')}
     for ref,(key,page) in highlights.items():
         body=docs['004.html'].get_element_by_id('catalog-'+ref).xpath('./div')[0]
         body.insert(1,fragment('<div class="visual-sample">'+show(key)+a(page+'.html','Посмотреть результат и запрос')+'</div>'))
@@ -122,7 +118,8 @@ def add_examples(docs):
 
 
 SECTIONS=[
-('Курс по Seedance','video.png',['seedance.html']+[g['file'] for g in learn.LESSONS]),
+('Учебные проекты','folder.png',[k+'.html' for k in studio.NEW]),
+('Мультфильм с Пиком','video.png',['seedance.html']+[g['file'] for g in learn.LESSONS]),
 ('С чего начать','start.svg',['tools.html','003.html','choose-model.html','010.html','019.html','trends-guide.html','008.html','help-common.html']),
 ('Текст и языковые модели','text.png',['slides-workshop.html','menu-workshop.html','text-life.html','text-study.html','text-resume.html','text-translation.html','text-business.html','text-presentation.html','021-karusel.html','021.html','021-plan.html','022.html','017.html','025.html','026.html','027.html']),
 ('Изображения','image.png',['cards-workshop.html','try-on.html','layers.html','image-first.html','photo-styles.html','042.html','image-marketplace.html','041.html','043.html','image-series.html','046.html','040.html','044.html','045.html','048.html']),
@@ -174,17 +171,6 @@ def directory_article(title,intro,items):
 
 def grid(cards):
     return '<div class="directory-grid">'+''.join('<a class="directory-card" href="'+E(f)+'"><h2>'+E(title)+'</h2><p>'+E(note)+'</p></a>' for f,title,note in cards)+'</div>'
-
-def home():
-    title,desc,label,f=learn.START
-    return fragment('<article class="kb-article human-guide"><h1>'+learn.HOME+'</h1><p class="lead">'+learn.LEAD+'</p><section class="first-step"><h2>'+title+'</h2>'+p(desc)+'<a class="button primary" href="'+f+'">'+label+'</a></section>'+show('home')+'<h2>Что вы хотите сделать?</h2>'+grid(learn.CARDS)+'</article>')
-
-def path_page():
-    s='<article class="kb-article human-guide"><h1>Реклама в Seedance</h1><p class="lead">15 занятий. Соберите 12-секундную историю для мастерской керамики или подготовьте раскадровку без запуска видео.</p>'
-    s+=a('seed-01.html','Посмотреть первый дубль')+show('course')+p('Для первого занятия хватит пяти секунд видео. Затем выберите три кадра с кружкой и напишите по одному движению для каждого. Можно пройти весь разбор без платных запусков.')
-    for name,first,last,desc in learn.PHASES:
-        s+='<h2>'+E(name)+'</h2>'+p(desc)+grid([(g['file'],g['title'],g['intro']) for item in learn.LESSONS[first-1:last] for g in [DISPLAY[item['file']]]])
-    return fragment(s+'<h2>Итоговая работа</h2>'+p('Покажите три плана без комментариев. Зритель узнаёт предмет, понимает действие и видит одну и ту же кружку. Проверьте длительность, отсутствие лишних деталей и совпадение звука с жестом. Вернитесь к нужному занятию, если нарушено хотя бы одно условие.')+a('module-07.html','Повторить на другом товаре')+'</article>')
 
 def tools_page():
     s='<article class="kb-article human-guide"><h1>Где найти инструмент</h1><p class="lead">В кабинете нажмите «Все инструменты». Введите название в поиск или откройте вкладку. Частые инструменты можно закрепить. Для некоторых действий нужно войти.</p>'+a('https://moleculai.ru/dashboard/tools','Каталог Молекулы')
@@ -408,14 +394,10 @@ def main():
     catalogs=json.loads(CAT_DATA.read_text())
     models=catalogs['models'];roles=catalogs['roles']
     model_paths.expand(models,BY_FILE)
-    for key,builder in [('tools.html',tools_page),('seedance.html',path_page)]:
-        doc=copy.deepcopy(template);old=doc.xpath('//article')[0];old.getparent().replace(old,builder());docs[key]=doc
-    for g in DISPLAY.values():
-        doc=docs.get(g['file'])
-        if doc is None or not doc.xpath('//article'):doc=copy.deepcopy(template)
-        old=doc.xpath('//article')[0]
-        old.getparent().replace(old,article_body(g));docs[g['file']]=doc
-    old=docs['index.html'].xpath('//article')[0];old.getparent().replace(old,home())
+    doc=copy.deepcopy(template)
+    old=doc.xpath('//article')[0]
+    old.getparent().replace(old,tools_page())
+    docs['tools.html']=doc
     program=docs['program.html'].xpath('//article')[0]
     program.xpath('./h1')[0].text='Практика для бизнеса'
     if not program.xpath('./details[contains(@class,"portable-progress")]'):
@@ -424,22 +406,9 @@ def main():
     for f,(ref,indices) in SUPPLEMENTS.items():
         if f in BY_FILE:continue
         supplement(docs[f],f,ref,indices,ROLE_SUPPLEMENT.get(f))
-    # Add matched examples to each of the 27 preserved business exercises.
-    task_overrides={
-        (4,3):('text-resume.html',(1,2),15),
-        (8,2):('avatar-guide.html',(1,2),None),
-        (8,3):('avatar-guide.html',(0,2),None),
-        (9,2):('008.html',(0,2),28),
-        (9,3):('text-business.html',(1,2),23),
-        (6,3):('text-presentation.html',(0,1),None),
-    }
-    for n in range(1,10):
-        refs={1:'003.html',2:'text-business.html',3:'text-presentation.html',4:'007.html',5:'image-marketplace.html',6:'image-first.html',7:'video-first.html',8:'072.html',9:'image-marketplace.html'}
-        for j in range(1,4):
-            ref,indices,rn=task_overrides.get((n,j),(refs[n],(j%3,(j+1)%3),None))
-            supplement(docs[f'module-{n:02d}-{j}.html'],f'module-{n:02d}-{j}.html',ref,indices,rn)
     refresh_tasks(docs)
     add_examples(docs)
+    studio.build(docs,template,DISPLAY,sys.modules[__name__])
     titles=all_titles(docs)
     # Keep the specialised articles reachable, while the primary tree starts with tools.
     items=[]
@@ -447,9 +416,9 @@ def main():
     ordered+=sorted(f for f in titles if f not in ordered and f not in ['index.html','reference.html'] and not f.startswith('module-'))
     for f in dict.fromkeys(ordered):
         if f in titles:
-            intro=DISPLAY[f]['intro'] if f in BY_FILE else (''.join(docs[f].xpath('//article/p[1]//text()'))[:170].rsplit(' ',1)[0]+'…' if len(''.join(docs[f].xpath('//article/p[1]//text()')))>170 else ''.join(docs[f].xpath('//article/p[1]//text()')))
+            intro=(''.join(docs[f].xpath('//article/p[1]//text()'))[:170].rsplit(' ',1)[0]+'…' if len(''.join(docs[f].xpath('//article/p[1]//text()')))>170 else ''.join(docs[f].xpath('//article/p[1]//text()')))
             items.append((f,titles[f],intro))
-    old=docs['reference.html'].xpath('//article')[0];old.getparent().replace(old,directory_article('Все инструкции','Выберите нужное действие. Для первого занятия откройте «Реклама в Seedance».',items))
+    old=docs['reference.html'].xpath('//article')[0];old.getparent().replace(old,directory_article('Все инструкции','Начните с «Учебных проектов» или найдите отдельную задачу.',items))
     titles=all_titles(docs)
     index=[]
     for f,doc in docs.items():
@@ -471,7 +440,7 @@ def main():
         # Public archive files are retained; interactive progress IDs remain unchanged.
         (OUT/f).write_text('<!doctype html>\n'+LH.tostring(doc,encoding='unicode',method='html')+'\n')
         group=BY_FILE[f]['group'] if f in BY_FILE else 'Практика' if f.startswith('module-') else 'Инструкции'
-        group={'seedance':'Курс Seedance','nachalo-raboty':'Начало работы','prompty-i-kontekst':'Запросы и контекст',
+        group={'seedance':'Мультфильм с Пиком','nachalo-raboty':'Начало работы','prompty-i-kontekst':'Запросы и контекст',
                'redaktura-poisk-i-perevod':'Работа с текстом','proekty-i-materialy':'Проекты и файлы',
                'tekst-i-yazykovye-modeli':'Текст','dokumenty-i-komanda':'Документы и работа',
                'teksty-i-publikatsii':'Тексты и публикации','izobrazheniya':'Изображения',
@@ -491,6 +460,7 @@ def main():
     (OUT/'user-guide.css').write_text('''/* User-guide teaching layout, layered over the established Molecula theme. */
 .source-file{display:inline-flex;margin:5px 12px 5px 0}.source-file a.button{height:auto;white-space:normal}.module-screen video{max-height:68vh;width:100%;object-fit:contain;background:#151515}.module-screen audio{width:100%}.visual-sample img{display:block;max-width:100%;height:auto;margin:auto}.self-test{border:1px solid #d8cff8;border-radius:18px;padding:20px;margin:20px 0}.self-test summary{font-weight:600;cursor:pointer;color:#50259b}.human-guide .actions a:first-child{background:#6935e5;color:white}.human-guide .module-screen img{width:auto;max-width:100%;margin:auto;display:block}.human-guide .actions{display:flex;gap:12px;flex-wrap:wrap}.human-guide .actions a{white-space:normal;height:auto}.human-guide .lead{max-width:760px}.human-guide>p{max-width:780px}.human-example{margin:28px 0;border:1px solid var(--line,#e9e9ee);border-radius:20px;padding:24px;background:#fff}.human-example>summary{font-size:18px;font-weight:600;cursor:pointer}.human-example h3{font-size:16px;margin:24px 0 12px}.human-example pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f7fa;border-radius:14px;padding:20px;font-size:15px;line-height:1.65}.human-result{background:#f5f3ff;border-radius:16px;padding:4px 20px 12px;margin-top:20px}.human-result h3{color:#6236bd}.human-catalog>h2{font-size:20px}.human-catalog .human-example{padding:18px}.example-origin{font-size:14px;color:#777}.human-trouble{margin-top:30px}.human-guide .action-steps li{margin-bottom:12px}.module-screen video,.module-screen audio{max-width:100%;width:100%}.kb-tree-children>a{line-height:1.4}.kb-tree-branch summary{align-items:flex-start}.human-supplement{margin-top:36px}.human-example .copy-button{margin-top:8px}@media(max-width:680px){.human-example{padding:16px;border-radius:16px}.human-example pre{padding:14px;font-size:14px}.human-result{padding:4px 14px 10px}.human-example>summary{font-size:16px}.human-catalog .human-example{padding:12px}}
 ''')
+    with (OUT/'user-guide.css').open('a') as css:css.write(studio.CSS)
     meta={g['file']:{'parent':g['group'],'mode':'image' if g['file'] in ['image-first.html','photo-styles.html','042.html','041.html','043.html','image-series.html'] else 'video' if g['file'] in ['video-first.html','051.html','video-templates.html'] else 'audio' if g['file']=='072.html' else 'text'} for g in GUIDES}
     for g in GUIDES:
         if 'mode' in g:meta[g['file']]['mode']=g['mode']

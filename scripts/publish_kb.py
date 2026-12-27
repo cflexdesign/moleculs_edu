@@ -13,6 +13,7 @@ from pathlib import Path
 from lxml import html
 
 import learning_path as learn
+import studio
 ROOT = Path(__file__).resolve().parents[1]
 KB = ROOT / 'outputs/knowledge-base'
 WORK = ROOT / 'work/cms-publication'
@@ -64,7 +65,7 @@ def initialize_routes(rows):
         old = [p for p in rows if p['slug'].startswith(f'modul-{n:02d}-')]
         assert len(old)==1, (n,old)
         mapping[f'module-{n:02d}.html'] = old[0]['slug']
-    for name in ['seedance','tools']+[g['file'][:-5] for g in learn.LESSONS+learn.WORKSHOPS]:
+    for name in ['seedance','tools']+studio.NEW+[g['file'][:-5] for g in learn.LESSONS+learn.WORKSHOPS]:
         mapping.setdefault(name+'.html',name)
     for f in sorted(KB.glob('*.html')):
         if f.name in mapping:continue
@@ -192,7 +193,7 @@ class Converter:
                             target=a.get('href')
                             description=text(note[0]) if note else ''
                             if re.fullmatch('seed-[0-9]{2}.html',target):
-                                description=learn.LESSONS[int(target[5:7])-1]['title'][4:]
+                                description=studio.STORY[int(target[5:7])-1]['title'][4:] if not text(a).startswith('Дальше') else ''
                             items.append({'title':text(a),'text':description,'url':self.link(target)})
                         result.append({'__component':'kb.cards','title':'','columns':'2','items':items})
                         return
@@ -303,11 +304,11 @@ def build_plan(rows, media):
         if f.name in ['module-07-1.html','051.html','059.html','060.html']:mode='video'
         blocks=conv.blocks(body,f.name,mode)
         if f.name=='index.html':
-            heading,desc,label,first=learn.START
+            heading,desc,label,first=studio.START
             blocks=[{'__component':'kb.cta','title':heading,'text':desc,'buttonLabel':label,'url':url(routes['pages'][first])},
-                    *[b for b in blocks if b['__component']=='kb.media'],
-                    {'__component':'kb.cards','title':'Что вы хотите сделать?','columns':'2','items':[
-                        {'title':label,'text':description,'url':url(routes['pages'][file])} for file,label,description in learn.CARDS]}]
+                    *[b for b in blocks if b['__component'] in ('kb.media','kb.cards')]]
+            blocks[-2]['title']='Выберите работу'
+            blocks[-1]['title']='Если нужен один инструмент'
         add(slug,title,blocks,summary,parent,int(match[2]) if match else 0,['Обучение'] if match or f.name.startswith('module-') else [],visible=f.name!='index.html')
         # Existing relations stay stable. Only new guides receive an explicit section.
         if f.name in user_guides and slug not in legacy_slugs:
@@ -364,6 +365,9 @@ def build_plan(rows, media):
         if slug not in byslug and '-' in f and f not in user_guides:
             original=routes['pages'].get(f.split('-')[0]+'.html')
             if original and original in plans:plans[slug]['parent']=plans[original]['parent']
+        if slug in studio.NEW:
+            plans[slug].update(parent=None if slug=='projects' else 'projects', order=-3 if slug=='projects' else studio.NEW.index(slug))
+            continue
         if slug=='seedance':continue
         if plans[slug]['parent'] is None:plans[slug]['parent']=routes['pages']['reference.html']
     def depth(slug):
@@ -385,7 +389,7 @@ def build_plan(rows, media):
         plans[routes['pages'][catalog]]['blocks'].append({'__component':'kb.cards','title':'Открыть раздел каталога','columns':'2','items':[{'title':plans[s]['title'],'text':'Карточки с описанием, полным запросом и проверкой результата.','url':url(s)} for s in category_slugs]})
     # Ensure index is root (never make a cycle with the reference page).
     plans['index']['parent']=None
-    plans['seedance'].update(parent=None,order=-1,navTitle='Курс по Seedance')
+    plans['seedance'].update(parent=None,order=-1,navTitle='Мультфильм с Пиком')
     # The home page is hidden from the tree; visible navigation roots must not be its children.
     plans[routes['pages']['program.html']]['parent']=None
     plans[routes['pages']['reference.html']]['parent']=None

@@ -5,7 +5,8 @@ from urllib.parse import urlsplit,unquote
 import json,re,sys,hashlib,subprocess
 from lxml import html
 from build_user_guides import DISPLAY,ROLE_LESSONS,learn,model_paths
-import publish_kb
+import publish_kb,studio
+workshops=[g for f,g in DISPLAY.items() if not f.startswith("seed-")]
 
 ROOT=Path(__file__).resolve().parents[1];KB=ROOT/'outputs/knowledge-base'
 errors=[]
@@ -40,13 +41,25 @@ for f in (ROOT/'outputs').glob('*/*.html'):
         check(bool(''.join(pre.itertext()).strip()),str(f)+': empty prompt')
         if pre.get('data-mode'):check(pre.get('data-mode') in ['text','image','video','audio'],str(f)+': mode')
         prompts+=1
-for g in DISPLAY.values():
+for g in workshops:
     d=docs[KB/g['file']];check(len(d.xpath('//article//*[contains(@class,"human-example")]'))==3,g['file']+': three worked examples')
     check(len(d.xpath('//article//pre'))==6,g['file']+': three requests and follow-ups')
     check(len(d.xpath('//article/ol/li'))<=5,g['file']+': small action sequence')
     for c in g['cases']:
         check(len(c['prompt'])>70,g['file']+': complete brief')
         check(all(c[k].strip() for k in ['result','why','followup']),g['file']+': complete explanation')
+check(len(studio.TASKS)==len(workshops)==41,'41 task openers')
+check(len(studio.STORY)==15,'story length')
+for i,r in enumerate(studio.STORY,1):
+    k=f'seed-{i:02}'
+    d=docs[KB/(k+'.html')]
+    check(d.xpath('//article/h1/text()')==[r['title']],k+' title')
+    check(d.xpath('//article//pre/text()')==[r['prompt'],r['repair']],k+' two prompts')
+    check(d.xpath('//article//summary/text()')==[r['q']],k+' question')
+    for file in r['files'].split():
+        check('../assets/'+studio.path(file) in d.xpath('//article//a/@href'),k+' input '+file)
+    check('../assets/'+learn.screen(r['screen'])[0] in d.xpath('//article//img/@src'),k+' interface')
+    check(r['practice'] in d.xpath('//article/p/text()'),k+' transfer')
 for file,count in [('004.html',140),('005.html',41)]:
     cards=docs[KB/file].xpath('//details[contains(@class,"catalog-item")]');check(len(cards)==count,file+': profile count')
     for card in cards:
@@ -70,7 +83,7 @@ check('Печать' not in ''.join(docs[KB/'index.html'].xpath('//header')[0].i
 rows=json.loads((ROOT/'work/cms-publication/prod-full.json').read_text())
 plans=publish_kb.build_plan(rows,{})
 routes=json.loads((ROOT/'scripts/kb-routes.json').read_text())
-for g in DISPLAY.values():
+for g in workshops:
     blocks=plans[routes['pages'][g['file']]]['blocks']
     q=[b for b in blocks if b['__component']=='kb.prompt']
     check(blocks[0]['__component']=='kb.media',g['file']+': example before instructions')
@@ -82,9 +95,30 @@ for g in DISPLAY.values():
 check(plans['index']['blocks'][0]['url']==publish_kb.url(routes['pages']['seed-01.html']),'native home opens Seedance')
 check(plans['nachalo-raboty']['order']<plans['uchebnye-moduli']['order'],'native start precedes business modules')
 check(len({p['order'] for p in plans.values() if p['parent']=='seedance'})==15,'native course sequence')
+for k in ['index','projects']:
+    section=next(b for b in plans[k]['blocks'] if b['__component']=='kb.cards')
+    check([i['url'] for i in section['items']]==[publish_kb.url(i[0]) for i in studio.MAP],k+' all projects')
+for k,r in studio.JOBS.items():
+    blocks=plans[k]['blocks']
+    opening=blocks[0]
+    check(plans[k]['parent']=='projects' and (all('.mp3' in part.get('body','') for part in blocks[:2]) if k=='sound-lab' else opening['__component']=='kb.media'),k+' parent and evidence')
+    check(any(b['__component']=='kb.prompt' and b['prompt']==r[8] for b in blocks),k+' prompt')
+    check(any(b['__component']=='kb.faq' and b['items'][0]['question']==r[3] for b in blocks),k+' self assessment')
+    check([i['url'] for i in blocks[-3]['items']]==[publish_kb.url(routes['pages'][j+'.html']) for j in r[10].split()],k+' path')
+for k,t in studio.TASKS.items():
+    page=plans[routes['pages'][k+'.html']]
+    for job,i,nxt in studio.steps_for(k):
+        check(any(b['__component']=='kb.cards' and any(item['url']==publish_kb.url(routes['pages'][nxt+'.html']) for item in b['items']) for b in page['blocks']),job+' next '+k)
+        check(any(studio.BRIDGES[job][i] in b.get('body','') for b in page['blocks']),job+' application '+k)
+    check(page['title']==t[0] and page['blocks'][1]['items'][0]['question']==t[2],k+' observable task')
 check(sum(len(v[1]) for v in learn.TOOLS.values())==35,'tool map')
 for n in range(1,16):
     key=f'seed-{n:02}'
+    story=studio.STORY[n-1]
+    blocks=plans[key]['blocks']
+    check(blocks[0]['__component']=='kb.media' and sum(b['__component']=='kb.media' for b in blocks)>=3,key+' media')
+    check([(b['prompt'],b['mode']) for b in blocks if b['__component']=='kb.prompt']==[(story[t],studio.mode(story)) for t in ['prompt','repair']],key+' prompt/mode')
+    check(any(b['__component']=='kb.faq' and b['items'][0]=={'question':story['q'],'answer':story['answer']} for b in blocks),key+' reveal')
     final=plans[key]['blocks'][-1]
     check(final['__component']=='kb.cards',key+' native footer')
     if n<15:check(final['items'][0]['url']==f'/knowledge-base/seed-{n+1:02}',key+' next')
@@ -92,7 +126,7 @@ for n in range(1,10):
     menu=plans[routes['pages'][f'module-{n:02}.html']]
     check(any(b['__component']=='kb.cards' and len(b['items'])==3 for b in menu['blocks']),menu['slug']+' task cards')
 check(len(plans)==len(set(routes['pages'].values()))+len(routes['catalogs'])+len(set(routes['groups'])-set(routes['pages'].values()))+4,'all planned')
-for g in DISPLAY.values():
+for g in workshops:
     blocks=plans[routes['pages'][g['file']]]['blocks']
     check(any(b['__component']=='kb.faq' and b['items'][0]['question']==g['check'][0] for b in blocks),g['file']+': self check')
 for s in plans:
