@@ -12,6 +12,7 @@ import urllib.error, urllib.parse, urllib.request, uuid
 from pathlib import Path
 from lxml import html
 
+import learning_path as learn
 ROOT = Path(__file__).resolve().parents[1]
 KB = ROOT / 'outputs/knowledge-base'
 WORK = ROOT / 'work/cms-publication'
@@ -63,6 +64,8 @@ def initialize_routes(rows):
         old = [p for p in rows if p['slug'].startswith(f'modul-{n:02d}-')]
         assert len(old)==1, (n,old)
         mapping[f'module-{n:02d}.html'] = old[0]['slug']
+    for name in ['seedance','tools']+[g['file'][:-5] for g in learn.LESSONS+learn.WORKSHOPS]:
+        mapping.setdefault(name+'.html',name)
     for f in sorted(KB.glob('*.html')):
         if f.name in mapping:continue
         a=article(f)
@@ -91,6 +94,7 @@ def initialize_routes(rows):
             if key in previous.get('anchors',{}):slug=previous['anchors'][key]
             anchors[key]=slug
             catalogs[slug]={'filename':filename,'id':el.get('id'),'title':title,'category':el.get('data-catalog-kind')}
+    assert len(anchors)==len(catalogs), 'duplicate model or role slug'
     # Retain links to earlier Suno anchors by taking them to the current version.
     for key in ['audio-model-02','audio-model-03','audio-model-04','audio-model-05']:
         anchors.setdefault('004.html#catalog-'+key, 'suno-v6')
@@ -276,21 +280,18 @@ def build_plan(rows, media):
         if f.name in ['module-07-1.html','051.html','059.html','060.html']:mode='video'
         blocks=conv.blocks(body,f.name,mode)
         if f.name=='index.html':
-            blocks=[{'__component':'kb.cta','title':'Первый чат','text':'Напишите короткое сообщение, получите ответ и попробуйте одну правку. Пример уже заполнен, свои файлы не нужны.','buttonLabel':'Попробовать первый чат','url':url(routes['pages']['003.html'])},
-                    {'__component':'kb.cards','title':'Что хотите сделать?','columns':'2','items':[
-                        {'title':label,'text':description,'url':url(routes['pages'][file])} for file,label,description in [
-                            ('text-life.html','Написать сообщение','Письмо, приглашение или небольшой план.'),
-                            ('text-study.html','Разобраться в теме','Объяснение и вопросы для проверки себя.'),
-                            ('text-resume.html','Подготовить резюме','Реальный опыт и тренировка интервью.'),
-                            ('image-first.html','Создать изображение','Сцена, свет и композиция.'),
-                            ('image-marketplace.html','Сделать карточки товара','Реальное фото, свойства и подписи.'),
-                            ('video-first.html','Оживить фотографию','Один кадр и одно движение.'),
-                            ('072.html','Создать музыку','Описание, стиль и вокал.'),
-                            ('text-presentation.html','Подготовить презентацию','Содержание слайдов и речь.')]]}]
+            heading,desc,label,first=learn.START
+            blocks=[{'__component':'kb.cta','title':heading,'text':desc,'buttonLabel':label,'url':url(routes['pages'][first])},
+                    {'__component':'kb.cards','title':'Что вы хотите сделать?','columns':'2','items':[
+                        {'title':label,'text':description,'url':url(routes['pages'][file])} for file,label,description in learn.CARDS]}]
         add(slug,title,blocks,summary,parent,int(match[2]) if match else 0,['Обучение'] if match or f.name.startswith('module-') else [],visible=f.name!='index.html')
         # Existing relations stay stable. Only new guides receive an explicit section.
         if f.name in user_guides and slug not in legacy_slugs:
             plans[slug]['parent']=user_guides[f.name]['parent']
+        if f.name.startswith('seed-'):
+            plans[slug]['order']=int(f.stem[-2:])
+            plans[slug]['parent']='seedance'
+        if f.name=='tools.html':plans[slug]['order']=-11
         if f.name=='003.html':plans[slug]['order']=-10
         if f.name in user_guides:plans[slug]['tags']=['Инструкция']
     for slug,meta in routes['catalogs'].items():
@@ -308,6 +309,7 @@ def build_plan(rows, media):
             'video':'modeli-molekuly-video','audio':'modeli-molekuly-audio'}[mode]
         blocks=conv.blocks(body,meta['filename']+'#'+meta['id'],mode)
         add(slug,meta['title'],blocks,summary,parent,tags=['Роли' if meta['filename']=='005.html' else 'Модели',meta['category']])
+        if summary.startswith(meta['title']+'. Прежний вариант.'):plans[slug]['showInNav']=False
     # Keep withdrawn model URLs usable, but remove them from navigation.
     for slug in ['suno-v4-5-plus','suno-v4-5','suno-v4','suno-v3-5']:
         old=byslug.get(slug)
@@ -324,7 +326,7 @@ def build_plan(rows, media):
         'izobrazheniya':('Изображения',2,'Создание сцен, свои фотографии, стили и карточки товаров.'),
         'video':('Видео',3,'Исходный кадр, движение, шаблоны и короткая история.'),
         'avatary':('Аватары',4,'Портрет, движение и проверка говорящего ведущего.'),
-        'audio':('Аудио',5,'Музыка, свои слова и голосовой ввод.'),
+        'audio':('Аудио',5,'Озвучка, расшифровка встреч, музыка и голосовой ввод.'),
         'roli-dlya-biznesa':('Роли',6,'Помощники для учёбы, работы, публикаций и творческих задач.'),
         'proekty-i-materialy':('Проекты и файлы',7,'Материалы одной темы и разговоры по документам.'),
     }
@@ -338,6 +340,7 @@ def build_plan(rows, media):
         if slug not in byslug and '-' in f and f not in user_guides:
             original=routes['pages'].get(f.split('-')[0]+'.html')
             if original and original in plans:plans[slug]['parent']=plans[original]['parent']
+        if slug=='seedance':continue
         if plans[slug]['parent'] is None:plans[slug]['parent']=routes['pages']['reference.html']
     def depth(slug):
         seen={slug};count=0;parent=plans[slug]['parent']
@@ -358,6 +361,7 @@ def build_plan(rows, media):
         plans[routes['pages'][catalog]]['blocks'].append({'__component':'kb.cards','title':'Открыть раздел каталога','columns':'2','items':[{'title':plans[s]['title'],'text':'Карточки с описанием, полным запросом и проверкой результата.','url':url(s)} for s in category_slugs]})
     # Ensure index is root (never make a cycle with the reference page).
     plans['index']['parent']=None
+    plans['seedance'].update(parent=None,order=-1,navTitle='Курс по Seedance')
     # The home page is hidden from the tree; visible navigation roots must not be its children.
     plans[routes['pages']['program.html']]['parent']=None
     plans[routes['pages']['reference.html']]['parent']=None

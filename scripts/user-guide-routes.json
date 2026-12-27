@@ -130,5 +130,105 @@
   "text-business.html": {
     "parent": "tekst-i-yazykovye-modeli",
     "mode": "text"
+  },
+  "seed-01.html": {
+    "parent": "seedance",
+    "mode": "video"
+  },
+  "seed-02.html": {
+    "parent": "seedance",
+    "mode": "image"
+  },
+  "seed-03.html": {
+    "parent": "seedance",
+    "mode": "text"
+  },
+  "seed-04.html": {
+    "parent": "seedance",
+    "mode": "image"
+  },
+  "seed-05.html": {
+    "parent": "seedance",
+    "mode": "image"
+  },
+  "seed-06.html": {
+    "parent": "seedance",
+    "mode": "text"
+  },
+  "seed-07.html": {
+    "parent": "seedance",
+    "mode": "video"
+  },
+  "seed-08.html": {
+    "parent": "seedance",
+    "mode": "video"
+  },
+  "seed-09.html": {
+    "parent": "seedance",
+    "mode": "video"
+  },
+  "seed-10.html": {
+    "parent": "seedance",
+    "mode": "video"
+  },
+  "seed-11.html": {
+    "parent": "seedance",
+    "mode": "text"
+  },
+  "seed-12.html": {
+    "parent": "seedance",
+    "mode": "video"
+  },
+  "seed-13.html": {
+    "parent": "seedance",
+    "mode": "video"
+  },
+  "seed-14.html": {
+    "parent": "seedance",
+    "mode": "video"
+  },
+  "seed-15.html": {
+    "parent": "seedance",
+    "mode": "text"
+  },
+  "cards-workshop.html": {
+    "parent": "kartochki-i-tovarnye-foto",
+    "mode": "text"
+  },
+  "slides-workshop.html": {
+    "parent": "tekst-i-yazykovye-modeli",
+    "mode": "text"
+  },
+  "voice-workshop.html": {
+    "parent": "audio",
+    "mode": "text"
+  },
+  "transcript.html": {
+    "parent": "audio",
+    "mode": "text"
+  },
+  "try-on.html": {
+    "parent": "izobrazheniya",
+    "mode": "image"
+  },
+  "menu-workshop.html": {
+    "parent": "teksty-i-publikatsii",
+    "mode": "text"
+  },
+  "073.html": {
+    "parent": "audio",
+    "mode": "text"
+  },
+  "layers.html": {
+    "parent": "izobrazheniya",
+    "mode": "text"
+  },
+  "tools.html": {
+    "parent": "nachalo-raboty",
+    "mode": "text"
+  },
+  "seedance.html": {
+    "parent": null,
+    "mode": "video"
   }
 }

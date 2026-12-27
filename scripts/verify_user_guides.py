@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit,unquote
 import json,re,sys,hashlib,subprocess
 from lxml import html
-from user_guide_content import GUIDES,ROLE_LESSONS
+from build_user_guides import GUIDES,ROLE_LESSONS,learn,model_paths
 import publish_kb
 
 ROOT=Path(__file__).resolve().parents[1];KB=ROOT/'outputs/knowledge-base'
@@ -47,7 +47,7 @@ for g in GUIDES:
     for c in g['cases']:
         check(len(c['prompt'])>70,g['file']+': complete brief')
         check(all(c[k].strip() for k in ['result','why','followup']),g['file']+': complete explanation')
-for file,count in [('004.html',62),('005.html',41)]:
+for file,count in [('004.html',140),('005.html',41)]:
     cards=docs[KB/file].xpath('//details[contains(@class,"catalog-item")]');check(len(cards)==count,file+': profile count')
     for card in cards:
         check(len(card.xpath('.//*[contains(@class,"human-example")]'))==3,card.get('id')+': examples')
@@ -77,13 +77,19 @@ for g in GUIDES:
     for i,c in enumerate(g['cases']):
         check(q[2*i]['prompt']==c['prompt'] and q[2*i]['mode']==c['mode'],g['file']+': CMS request/tool match')
         check(q[2*i+1]['mode']==c.get('followup_mode',c['mode']),g['file']+': CMS follow-up tool')
-check(plans['index']['blocks'][0]['url']==publish_kb.url(routes['pages']['003.html']),'native home opens first chat')
+check(plans['index']['blocks'][0]['url']==publish_kb.url(routes['pages']['seed-01.html']),'native home opens Seedance')
 check(plans['nachalo-raboty']['order']<plans['uchebnye-moduli']['order'],'native start precedes business modules')
+check(len({p['order'] for p in plans.values() if p['parent']=='seedance'})==15,'native course sequence')
+check(sum(len(v[1]) for v in learn.TOOLS.values())==35,'tool map')
+check(len(plans)==len(set(routes['pages'].values()))+len(routes['catalogs'])+len(set(routes['groups'])-set(routes['pages'].values()))+4,'all planned')
+for g in GUIDES:
+    blocks=plans[routes['pages'][g['file']]]['blocks']
+    check(any(b['__component']=='kb.faq' and b['items'][0]['question']==g['check'][0] for b in blocks),g['file']+': self check')
 for s in plans:
     for b in plans[s]['blocks']:
         if b['__component']=='kb.prompt':check(b['prompt'].strip(),s+': native empty request')
 report=dict(status='failed' if errors else 'passed',html_checked=len(docs),kb_content_pages=articles,
-            authored_guides=len(GUIDES),model_profiles=62,role_profiles=41,native_pages=len(plans),
+            authored_guides=len(GUIDES),model_profiles=140,role_profiles=41,native_pages=len(plans),
             native_prompts=sum(b['__component']=='kb.prompt' for p in plans.values() for b in p['blocks']),errors=errors)
 (ROOT/'work/human-kb/validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(report,ensure_ascii=False,indent=2));sys.exit(bool(errors))

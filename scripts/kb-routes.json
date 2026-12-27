@@ -146,7 +146,31 @@
     "trends-guide.html": "trendy-razobrat-primer-i-adaptirovat-ideyu",
     "video-first.html": "pervoe-video-odin-kadr-i-odno-dvizhenie",
     "video-story.html": "korotkij-rolik-tri-prostykh-plana-vmesto-odnogo-slozhnogo",
-    "video-templates.html": "videoshablony-vybrat-effekt-i-sokhranit-svoyu-stsenu"
+    "video-templates.html": "videoshablony-vybrat-effekt-i-sokhranit-svoyu-stsenu",
+    "seedance.html": "seedance",
+    "tools.html": "tools",
+    "seed-01.html": "seed-01",
+    "seed-02.html": "seed-02",
+    "seed-03.html": "seed-03",
+    "seed-04.html": "seed-04",
+    "seed-05.html": "seed-05",
+    "seed-06.html": "seed-06",
+    "seed-07.html": "seed-07",
+    "seed-08.html": "seed-08",
+    "seed-09.html": "seed-09",
+    "seed-10.html": "seed-10",
+    "seed-11.html": "seed-11",
+    "seed-12.html": "seed-12",
+    "seed-13.html": "seed-13",
+    "seed-14.html": "seed-14",
+    "seed-15.html": "seed-15",
+    "cards-workshop.html": "cards-workshop",
+    "slides-workshop.html": "slides-workshop",
+    "voice-workshop.html": "voice-workshop",
+    "transcript.html": "transcript",
+    "try-on.html": "try-on",
+    "menu-workshop.html": "menu-workshop",
+    "layers.html": "layers"
   },
   "anchors": {
     "004.html#catalog-text-model-01": "gemini-3-8-flash",
@@ -211,6 +235,84 @@
     "004.html#catalog-audio-suno-v6-wild": "suno-v6-wild",
     "004.html#catalog-audio-suno-v5": "suno-v5",
     "004.html#catalog-text-molecula": "molekula-v-menyu-molli-1-0",
+    "004.html#catalog-picker-claude-sonnet-5-6": "claude-sonnet-5-6",
+    "004.html#catalog-picker-tencent-hy4-1-flash": "tencent-hy4-1-flash",
+    "004.html#catalog-picker-chatgpt-6-3-astra": "chatgpt-6-3-astra",
+    "004.html#catalog-picker-chatgpt-6-2-sol": "chatgpt-6-2-sol",
+    "004.html#catalog-picker-chatgpt-6-1-terra": "chatgpt-6-1-terra",
+    "004.html#catalog-picker-chatgpt-5-2": "chatgpt-5-2",
+    "004.html#catalog-picker-chatgpt-6-2-astra": "chatgpt-6-2-astra",
+    "004.html#catalog-picker-chatgpt-6-1-sol": "chatgpt-6-1-sol",
+    "004.html#catalog-picker-chatgpt-6-astra-standard": "chatgpt-6-astra-standard",
+    "004.html#catalog-picker-chatgpt-5-6-sol": "chatgpt-5-6-sol",
+    "004.html#catalog-picker-chatgpt-5-6-luna": "chatgpt-5-6-luna",
+    "004.html#catalog-picker-gemini-helium": "gemini-helium",
+    "004.html#catalog-picker-gemini-4-neon": "gemini-4-neon",
+    "004.html#catalog-picker-gemini-4-carbon": "gemini-4-carbon",
+    "004.html#catalog-picker-gemini-4-hydrogen": "gemini-4-hydrogen",
+    "004.html#catalog-picker-gemini-4-argon": "gemini-4-argon",
+    "004.html#catalog-picker-gemini-3-1-flash-lite": "gemini-3-1-flash-lite",
+    "004.html#catalog-picker-gemini-3-pro": "gemini-3-pro",
+    "004.html#catalog-picker-gemini-3-6-flash": "gemini-3-6-flash",
+    "004.html#catalog-picker-claude-opus-5-6": "claude-opus-5-6",
+    "004.html#catalog-picker-claude-sonnet-5-5": "claude-sonnet-5-5",
+    "004.html#catalog-picker-claude-haiku-5-5": "claude-haiku-5-5",
+    "004.html#catalog-picker-claude-fable-5-2": "claude-fable-5-2",
+    "004.html#catalog-picker-claude-sonnet-4-5": "claude-sonnet-4-5",
+    "004.html#catalog-picker-claude-opus-4-5": "claude-opus-4-5",
+    "004.html#catalog-picker-claude-opus-4-6": "claude-opus-4-6",
+    "004.html#catalog-picker-claude-opus-5": "claude-opus-5",
+    "004.html#catalog-picker-claude-fable-5": "claude-fable-5",
+    "004.html#catalog-picker-claude-opus-4-8": "claude-opus-4-8",
+    "004.html#catalog-picker-claude-opus-4-7": "claude-opus-4-7",
+    "004.html#catalog-picker-claude-sonnet-4-6": "claude-sonnet-4-6",
+    "004.html#catalog-picker-grok-4-5": "grok-4-5",
+    "004.html#catalog-picker-deepseek-v4-1-flash": "deepseek-v4-1-flash",
+    "004.html#catalog-picker-qwen4-max": "qwen4-max",
+    "004.html#catalog-picker-qwen4-35b-a3b": "qwen4-35b-a3b",
+    "004.html#catalog-picker-qwen3-30b-a3b-instruct-tee": "qwen3-30b-a3b-instruct-tee",
+    "004.html#catalog-picker-qwen3-coder-next-tee": "qwen3-coder-next-tee",
+    "004.html#catalog-picker-kimi-k3-1-pro": "kimi-k3-1-pro",
+    "004.html#catalog-picker-kimi-k2-7-code": "kimi-k2-7-code",
+    "004.html#catalog-picker-kimi-k3-2-flash": "kimi-k3-2-flash",
+    "004.html#catalog-picker-glm-5-4": "glm-5-4",
+    "004.html#catalog-picker-gpt-image-2-6-flare": "gpt-image-2-6-flare",
+    "004.html#catalog-picker-gpt-image-2-6-sunburst": "gpt-image-2-6-sunburst",
+    "004.html#catalog-picker-nano-banana-3": "nano-banana-3",
+    "004.html#catalog-picker-seedream-5-5": "seedream-5-5",
+    "004.html#catalog-picker-recraft-v4-1-vector": "recraft-v4-1-vector",
+    "004.html#catalog-picker-muse-image-2": "muse-image-2",
+    "004.html#catalog-picker-gpt-image-2-6-economy": "gpt-image-2-6-economy",
+    "004.html#catalog-picker-gpt-image-1-5": "gpt-image-1-5",
+    "004.html#catalog-picker-nano-banana-3-layers": "nano-banana-3-layers",
+    "004.html#catalog-picker-nano-banana-2-1": "nano-banana-2-1",
+    "004.html#catalog-picker-flux-3-klein": "flux-3-klein",
+    "004.html#catalog-picker-ideogram-4-6-dev": "ideogram-4-6-dev",
+    "004.html#catalog-picker-grok-imagine-image-2-0": "grok-imagine-image-2-0",
+    "004.html#catalog-picker-qwen-image-2-1-pro": "qwen-image-2-1-pro",
+    "004.html#catalog-picker-qwen-image-2-1-turbo": "qwen-image-2-1-turbo",
+    "004.html#catalog-picker-kling-4-5-preview": "kling-4-5-preview",
+    "004.html#catalog-picker-wan-3-0-video": "wan-3-0-video",
+    "004.html#catalog-picker-veo-3-1-lite": "veo-3-1-lite",
+    "004.html#catalog-picker-happyhorse-1-1": "happyhorse-1-1",
+    "004.html#catalog-picker-ltx-2-5-fast": "ltx-2-5-fast",
+    "004.html#catalog-picker-muse-video-2-0": "muse-video-2-0",
+    "004.html#catalog-picker-seedance-2-6-flash": "seedance-2-6-flash",
+    "004.html#catalog-picker-seedance-2-5-flash": "seedance-2-5-flash",
+    "004.html#catalog-picker-kling-4-5-preview-image-to-video": "kling-4-5-preview-image-to-video",
+    "004.html#catalog-picker-kling-4-0-ref": "kling-4-0-po-referensam",
+    "004.html#catalog-picker-kling-4-0-pair": "kling-4-0-po-klyuchevym-kadram",
+    "004.html#catalog-picker-kling-4-0-flash": "kling-4-0-flash",
+    "004.html#catalog-picker-kling-4-5-preview-ref": "kling-4-5-preview-po-referensam",
+    "004.html#catalog-picker-happywan-prime": "happywan-prime",
+    "004.html#catalog-picker-happywan": "happywan",
+    "004.html#catalog-picker-gemini-omni-1-2-flash": "gemini-omni-1-2-flash",
+    "004.html#catalog-picker-grok-imagine-video-1-5-preview": "grok-imagine-video-1-5-preview",
+    "004.html#catalog-picker-hailuo-3": "hailuo-3",
+    "004.html#catalog-picker-hailuo-3-image-to-video": "hailuo-3-image-to-video",
+    "004.html#catalog-picker-pixverse-v7-text-to-video": "pixverse-v7-text-to-video",
+    "004.html#catalog-picker-pixverse-v7-image-to-video": "pixverse-v7-image-to-video",
+    "004.html#catalog-picker-pixverse-v7-reference-to-video": "pixverse-v7-reference-to-video",
     "005.html#catalog-molecula-role-01": "progrev-v-stories",
     "005.html#catalog-molecula-role-02": "stsenarist-storitellinga",
     "005.html#catalog-molecula-role-03": "stsenarist-reels",
@@ -345,7 +447,7 @@
     "chatgpt-6-luna": {
       "filename": "004.html",
       "id": "catalog-text-model-15",
-      "title": "ChatGPT 6 Luna",
+      "title": "GPT 6 Luna",
       "category": "Текст"
     },
     "kimi-k3": {
@@ -629,6 +731,474 @@
       "id": "catalog-text-molecula",
       "title": "Молли 1.0",
       "category": "Текст"
+    },
+    "claude-sonnet-5-6": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-sonnet-5-6",
+      "title": "Claude Sonnet 5.6",
+      "category": "Текст"
+    },
+    "tencent-hy4-1-flash": {
+      "filename": "004.html",
+      "id": "catalog-picker-tencent-hy4-1-flash",
+      "title": "Tencent Hy4.1 Flash",
+      "category": "Текст"
+    },
+    "chatgpt-6-3-astra": {
+      "filename": "004.html",
+      "id": "catalog-picker-chatgpt-6-3-astra",
+      "title": "ChatGPT 6.3 Astra",
+      "category": "Текст"
+    },
+    "chatgpt-6-2-sol": {
+      "filename": "004.html",
+      "id": "catalog-picker-chatgpt-6-2-sol",
+      "title": "ChatGPT 6.2 Sol",
+      "category": "Текст"
+    },
+    "chatgpt-6-1-terra": {
+      "filename": "004.html",
+      "id": "catalog-picker-chatgpt-6-1-terra",
+      "title": "ChatGPT 6.1 Terra",
+      "category": "Текст"
+    },
+    "chatgpt-5-2": {
+      "filename": "004.html",
+      "id": "catalog-picker-chatgpt-5-2",
+      "title": "ChatGPT 5.2",
+      "category": "Текст"
+    },
+    "chatgpt-6-2-astra": {
+      "filename": "004.html",
+      "id": "catalog-picker-chatgpt-6-2-astra",
+      "title": "ChatGPT 6.2 Astra",
+      "category": "Текст"
+    },
+    "chatgpt-6-1-sol": {
+      "filename": "004.html",
+      "id": "catalog-picker-chatgpt-6-1-sol",
+      "title": "ChatGPT 6.1 Sol",
+      "category": "Текст"
+    },
+    "chatgpt-6-astra-standard": {
+      "filename": "004.html",
+      "id": "catalog-picker-chatgpt-6-astra-standard",
+      "title": "ChatGPT 6 Astra Standard",
+      "category": "Текст"
+    },
+    "chatgpt-5-6-sol": {
+      "filename": "004.html",
+      "id": "catalog-picker-chatgpt-5-6-sol",
+      "title": "ChatGPT 5.6 Sol",
+      "category": "Текст"
+    },
+    "chatgpt-5-6-luna": {
+      "filename": "004.html",
+      "id": "catalog-picker-chatgpt-5-6-luna",
+      "title": "ChatGPT 5.6 Luna",
+      "category": "Текст"
+    },
+    "gemini-helium": {
+      "filename": "004.html",
+      "id": "catalog-picker-gemini-helium",
+      "title": "Gemini Helium",
+      "category": "Текст"
+    },
+    "gemini-4-neon": {
+      "filename": "004.html",
+      "id": "catalog-picker-gemini-4-neon",
+      "title": "Gemini 4 Neon",
+      "category": "Текст"
+    },
+    "gemini-4-carbon": {
+      "filename": "004.html",
+      "id": "catalog-picker-gemini-4-carbon",
+      "title": "Gemini 4 Carbon",
+      "category": "Текст"
+    },
+    "gemini-4-hydrogen": {
+      "filename": "004.html",
+      "id": "catalog-picker-gemini-4-hydrogen",
+      "title": "Gemini 4 Hydrogen",
+      "category": "Текст"
+    },
+    "gemini-4-argon": {
+      "filename": "004.html",
+      "id": "catalog-picker-gemini-4-argon",
+      "title": "Gemini 4 Argon",
+      "category": "Текст"
+    },
+    "gemini-3-1-flash-lite": {
+      "filename": "004.html",
+      "id": "catalog-picker-gemini-3-1-flash-lite",
+      "title": "Gemini 3.1 Flash Lite",
+      "category": "Текст"
+    },
+    "gemini-3-pro": {
+      "filename": "004.html",
+      "id": "catalog-picker-gemini-3-pro",
+      "title": "Gemini 3 Pro",
+      "category": "Текст"
+    },
+    "gemini-3-6-flash": {
+      "filename": "004.html",
+      "id": "catalog-picker-gemini-3-6-flash",
+      "title": "Gemini 3.6 Flash",
+      "category": "Текст"
+    },
+    "claude-opus-5-6": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-opus-5-6",
+      "title": "Claude Opus 5.6",
+      "category": "Текст"
+    },
+    "claude-sonnet-5-5": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-sonnet-5-5",
+      "title": "Claude Sonnet 5.5",
+      "category": "Текст"
+    },
+    "claude-haiku-5-5": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-haiku-5-5",
+      "title": "Claude Haiku 5.5",
+      "category": "Текст"
+    },
+    "claude-fable-5-2": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-fable-5-2",
+      "title": "Claude Fable 5.2",
+      "category": "Текст"
+    },
+    "claude-sonnet-4-5": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-sonnet-4-5",
+      "title": "Claude Sonnet 4.5",
+      "category": "Текст"
+    },
+    "claude-opus-4-5": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-opus-4-5",
+      "title": "Claude Opus 4.5",
+      "category": "Текст"
+    },
+    "claude-opus-4-6": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-opus-4-6",
+      "title": "Claude Opus 4.6",
+      "category": "Текст"
+    },
+    "claude-opus-5": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-opus-5",
+      "title": "Claude Opus 5",
+      "category": "Текст"
+    },
+    "claude-fable-5": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-fable-5",
+      "title": "Claude Fable 5",
+      "category": "Текст"
+    },
+    "claude-opus-4-8": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-opus-4-8",
+      "title": "Claude Opus 4.8",
+      "category": "Текст"
+    },
+    "claude-opus-4-7": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-opus-4-7",
+      "title": "Claude Opus 4.7",
+      "category": "Текст"
+    },
+    "claude-sonnet-4-6": {
+      "filename": "004.html",
+      "id": "catalog-picker-claude-sonnet-4-6",
+      "title": "Claude Sonnet 4.6",
+      "category": "Текст"
+    },
+    "grok-4-5": {
+      "filename": "004.html",
+      "id": "catalog-picker-grok-4-5",
+      "title": "Grok 4.5",
+      "category": "Текст"
+    },
+    "deepseek-v4-1-flash": {
+      "filename": "004.html",
+      "id": "catalog-picker-deepseek-v4-1-flash",
+      "title": "DeepSeek V4.1 Flash",
+      "category": "Текст"
+    },
+    "qwen4-max": {
+      "filename": "004.html",
+      "id": "catalog-picker-qwen4-max",
+      "title": "Qwen4 Max",
+      "category": "Текст"
+    },
+    "qwen4-35b-a3b": {
+      "filename": "004.html",
+      "id": "catalog-picker-qwen4-35b-a3b",
+      "title": "Qwen4 35B A3B",
+      "category": "Текст"
+    },
+    "qwen3-30b-a3b-instruct-tee": {
+      "filename": "004.html",
+      "id": "catalog-picker-qwen3-30b-a3b-instruct-tee",
+      "title": "Qwen3 30B A3B Instruct (TEE)",
+      "category": "Текст"
+    },
+    "qwen3-coder-next-tee": {
+      "filename": "004.html",
+      "id": "catalog-picker-qwen3-coder-next-tee",
+      "title": "Qwen3 Coder Next (TEE)",
+      "category": "Текст"
+    },
+    "kimi-k3-1-pro": {
+      "filename": "004.html",
+      "id": "catalog-picker-kimi-k3-1-pro",
+      "title": "Kimi K3.1 Pro",
+      "category": "Текст"
+    },
+    "kimi-k2-7-code": {
+      "filename": "004.html",
+      "id": "catalog-picker-kimi-k2-7-code",
+      "title": "Kimi K2.7 Code",
+      "category": "Текст"
+    },
+    "kimi-k3-2-flash": {
+      "filename": "004.html",
+      "id": "catalog-picker-kimi-k3-2-flash",
+      "title": "Kimi K3.2 Flash",
+      "category": "Текст"
+    },
+    "glm-5-4": {
+      "filename": "004.html",
+      "id": "catalog-picker-glm-5-4",
+      "title": "GLM 5.4",
+      "category": "Текст"
+    },
+    "gpt-image-2-6-flare": {
+      "filename": "004.html",
+      "id": "catalog-picker-gpt-image-2-6-flare",
+      "title": "GPT Image 2.6 Flare",
+      "category": "Картинки"
+    },
+    "gpt-image-2-6-sunburst": {
+      "filename": "004.html",
+      "id": "catalog-picker-gpt-image-2-6-sunburst",
+      "title": "GPT Image 2.6 Sunburst",
+      "category": "Картинки"
+    },
+    "nano-banana-3": {
+      "filename": "004.html",
+      "id": "catalog-picker-nano-banana-3",
+      "title": "Nano Banana 3",
+      "category": "Картинки"
+    },
+    "seedream-5-5": {
+      "filename": "004.html",
+      "id": "catalog-picker-seedream-5-5",
+      "title": "Seedream 5.5",
+      "category": "Картинки"
+    },
+    "recraft-v4-1-vector": {
+      "filename": "004.html",
+      "id": "catalog-picker-recraft-v4-1-vector",
+      "title": "Recraft V4.1 Vector",
+      "category": "Картинки"
+    },
+    "muse-image-2": {
+      "filename": "004.html",
+      "id": "catalog-picker-muse-image-2",
+      "title": "Muse Image 2",
+      "category": "Картинки"
+    },
+    "gpt-image-2-6-economy": {
+      "filename": "004.html",
+      "id": "catalog-picker-gpt-image-2-6-economy",
+      "title": "GPT Image 2.6 Economy",
+      "category": "Картинки"
+    },
+    "gpt-image-1-5": {
+      "filename": "004.html",
+      "id": "catalog-picker-gpt-image-1-5",
+      "title": "GPT Image 1.5",
+      "category": "Картинки"
+    },
+    "nano-banana-3-layers": {
+      "filename": "004.html",
+      "id": "catalog-picker-nano-banana-3-layers",
+      "title": "Nano Banana 3 Layers",
+      "category": "Картинки"
+    },
+    "nano-banana-2-1": {
+      "filename": "004.html",
+      "id": "catalog-picker-nano-banana-2-1",
+      "title": "Nano Banana 2.1",
+      "category": "Картинки"
+    },
+    "flux-3-klein": {
+      "filename": "004.html",
+      "id": "catalog-picker-flux-3-klein",
+      "title": "FLUX 3 Klein",
+      "category": "Картинки"
+    },
+    "ideogram-4-6-dev": {
+      "filename": "004.html",
+      "id": "catalog-picker-ideogram-4-6-dev",
+      "title": "Ideogram 4.6 Dev",
+      "category": "Картинки"
+    },
+    "grok-imagine-image-2-0": {
+      "filename": "004.html",
+      "id": "catalog-picker-grok-imagine-image-2-0",
+      "title": "Grok Imagine Image 2.0",
+      "category": "Картинки"
+    },
+    "qwen-image-2-1-pro": {
+      "filename": "004.html",
+      "id": "catalog-picker-qwen-image-2-1-pro",
+      "title": "Qwen Image 2.1 Pro",
+      "category": "Картинки"
+    },
+    "qwen-image-2-1-turbo": {
+      "filename": "004.html",
+      "id": "catalog-picker-qwen-image-2-1-turbo",
+      "title": "Qwen Image 2.1 Turbo",
+      "category": "Картинки"
+    },
+    "kling-4-5-preview": {
+      "filename": "004.html",
+      "id": "catalog-picker-kling-4-5-preview",
+      "title": "Kling 4.5 Preview",
+      "category": "Видео"
+    },
+    "wan-3-0-video": {
+      "filename": "004.html",
+      "id": "catalog-picker-wan-3-0-video",
+      "title": "Wan 3.0 Video",
+      "category": "Видео"
+    },
+    "veo-3-1-lite": {
+      "filename": "004.html",
+      "id": "catalog-picker-veo-3-1-lite",
+      "title": "Veo 3.1 Lite",
+      "category": "Видео"
+    },
+    "happyhorse-1-1": {
+      "filename": "004.html",
+      "id": "catalog-picker-happyhorse-1-1",
+      "title": "HappyHorse 1.1",
+      "category": "Видео"
+    },
+    "ltx-2-5-fast": {
+      "filename": "004.html",
+      "id": "catalog-picker-ltx-2-5-fast",
+      "title": "LTX 2.5 Fast",
+      "category": "Видео"
+    },
+    "muse-video-2-0": {
+      "filename": "004.html",
+      "id": "catalog-picker-muse-video-2-0",
+      "title": "Muse Video 2.0",
+      "category": "Видео"
+    },
+    "seedance-2-6-flash": {
+      "filename": "004.html",
+      "id": "catalog-picker-seedance-2-6-flash",
+      "title": "Seedance 2.6 Flash",
+      "category": "Видео"
+    },
+    "seedance-2-5-flash": {
+      "filename": "004.html",
+      "id": "catalog-picker-seedance-2-5-flash",
+      "title": "Seedance 2.5 Flash",
+      "category": "Видео"
+    },
+    "kling-4-5-preview-image-to-video": {
+      "filename": "004.html",
+      "id": "catalog-picker-kling-4-5-preview-image-to-video",
+      "title": "Kling 4.5 Preview (image-to-video)",
+      "category": "Видео"
+    },
+    "kling-4-0-po-referensam": {
+      "filename": "004.html",
+      "id": "catalog-picker-kling-4-0-ref",
+      "title": "Kling 4.0: по референсам",
+      "category": "Видео"
+    },
+    "kling-4-0-po-klyuchevym-kadram": {
+      "filename": "004.html",
+      "id": "catalog-picker-kling-4-0-pair",
+      "title": "Kling 4.0: по ключевым кадрам",
+      "category": "Видео"
+    },
+    "kling-4-0-flash": {
+      "filename": "004.html",
+      "id": "catalog-picker-kling-4-0-flash",
+      "title": "Kling 4.0 Flash",
+      "category": "Видео"
+    },
+    "kling-4-5-preview-po-referensam": {
+      "filename": "004.html",
+      "id": "catalog-picker-kling-4-5-preview-ref",
+      "title": "Kling 4.5 Preview - по референсам",
+      "category": "Видео"
+    },
+    "happywan-prime": {
+      "filename": "004.html",
+      "id": "catalog-picker-happywan-prime",
+      "title": "HappyWan Prime",
+      "category": "Видео"
+    },
+    "happywan": {
+      "filename": "004.html",
+      "id": "catalog-picker-happywan",
+      "title": "HappyWan",
+      "category": "Видео"
+    },
+    "gemini-omni-1-2-flash": {
+      "filename": "004.html",
+      "id": "catalog-picker-gemini-omni-1-2-flash",
+      "title": "Gemini Omni 1.2 Flash",
+      "category": "Видео"
+    },
+    "grok-imagine-video-1-5-preview": {
+      "filename": "004.html",
+      "id": "catalog-picker-grok-imagine-video-1-5-preview",
+      "title": "Grok Imagine Video 1.5 Preview",
+      "category": "Видео"
+    },
+    "hailuo-3": {
+      "filename": "004.html",
+      "id": "catalog-picker-hailuo-3",
+      "title": "Hailuo 3",
+      "category": "Видео"
+    },
+    "hailuo-3-image-to-video": {
+      "filename": "004.html",
+      "id": "catalog-picker-hailuo-3-image-to-video",
+      "title": "Hailuo 3 (image-to-video)",
+      "category": "Видео"
+    },
+    "pixverse-v7-text-to-video": {
+      "filename": "004.html",
+      "id": "catalog-picker-pixverse-v7-text-to-video",
+      "title": "PixVerse V7 (Text to Video)",
+      "category": "Видео"
+    },
+    "pixverse-v7-image-to-video": {
+      "filename": "004.html",
+      "id": "catalog-picker-pixverse-v7-image-to-video",
+      "title": "PixVerse V7 (Image to Video)",
+      "category": "Видео"
+    },
+    "pixverse-v7-reference-to-video": {
+      "filename": "004.html",
+      "id": "catalog-picker-pixverse-v7-reference-to-video",
+      "title": "PixVerse V7 (Reference to Video)",
+      "category": "Видео"
     },
     "progrev-v-stories": {
       "filename": "005.html",
